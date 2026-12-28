@@ -154,3 +154,7 @@ uploads/
 *.pid.lock
 .scannerwork/
 .aider*
+
+# the agent case databases: live data, not source
+.ai_data/
+*.db-journal

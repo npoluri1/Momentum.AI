@@ -43,7 +43,7 @@ class AgentFactory:
                 provider_lower = 'ollama'
             else:
                 raise ValueError(
-                    f\"Unsupported provider: '{provider}'. Available: {list(cls._providers.keys())}\"
+                    f"Unsupported provider: '{provider}'. Available: {list(cls._providers.keys())}"
                 )
 
         agent_class = cls._providers[provider_lower]
