@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { getWorkflowsStore, getExecutionsStore } from '../database.js';
-import { asyncHandler, AppError } from '../middleware/error_handler.js';
-import { authMiddleware } from '../middleware/auth.js';
-import { WorkflowEngine } from '../engines/workflow_engine.js';
+import { getWorkflowsStore, getExecutionsStore } from '../database';
+import { asyncHandler, AppError } from '../middleware/error_handler';
+import { authMiddleware } from '../middleware/auth';
+import { WorkflowEngine } from '../engines/workflow_engine';
 
 export function createExecutionRouter(workflowEngine: WorkflowEngine): Router {
   const router = Router();
@@ -54,7 +54,7 @@ export function createExecutionRouter(workflowEngine: WorkflowEngine): Router {
       throw new AppError(400, 'Workflow is not enabled');
     }
 
-    const createdBy = (req as Record<string, unknown>).userId as string | undefined;
+    const createdBy = (req as unknown as Record<string, unknown>).userId as string | undefined;
     const execution = await workflowEngine.executeWorkflow(workflow, payload, createdBy);
 
     res.status(201).json({ data: execution });

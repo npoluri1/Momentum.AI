@@ -1,13 +1,13 @@
 import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
-import { getWorkflowsStore, getExecutionsStore } from '../database.js';
-import { asyncHandler, AppError } from '../middleware/error_handler.js';
-import { authMiddleware } from '../middleware/auth.js';
-import { WebhookTrigger } from '../triggers/webhook_trigger.js';
-import { ScheduleTrigger } from '../triggers/schedule_trigger.js';
-import { EventTrigger } from '../triggers/event_trigger.js';
-import { WorkflowEngine } from '../engines/workflow_engine.js';
-import type { Workflow, CreateWorkflowInput, UpdateWorkflowInput } from '../types.js';
+import { getWorkflowsStore, getExecutionsStore } from '../database';
+import { asyncHandler, AppError } from '../middleware/error_handler';
+import { authMiddleware } from '../middleware/auth';
+import { WebhookTrigger } from '../triggers/webhook_trigger';
+import { ScheduleTrigger } from '../triggers/schedule_trigger';
+import { EventTrigger } from '../triggers/event_trigger';
+import { WorkflowEngine } from '../engines/workflow_engine';
+import type { Workflow, CreateWorkflowInput, UpdateWorkflowInput } from '../types';
 
 export function createWorkflowRouter(
   webhookTrigger: WebhookTrigger,

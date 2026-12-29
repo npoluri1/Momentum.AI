@@ -1,5 +1,5 @@
-import { ActionType } from '../types.js';
-import { config } from '../config.js';
+import { ActionType } from '../types';
+import { config } from '../config';
 
 export interface SendEmailConfig {
   to: string | string[];

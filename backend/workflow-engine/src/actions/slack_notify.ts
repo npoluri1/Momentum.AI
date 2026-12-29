@@ -1,5 +1,5 @@
-import { ActionType } from '../types.js';
-import { config } from '../config.js';
+import { ActionType } from '../types';
+import { config } from '../config';
 
 export interface SlackNotifyConfig {
   webhookUrl?: string;

@@ -1,3 +1,4 @@
 {
-  "port": 4074
+  "port": 4074,
+  "stdio": true
 }

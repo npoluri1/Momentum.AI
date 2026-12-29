@@ -8,12 +8,12 @@ import {
   type WorkflowAction,
   type StepExecution,
   type ActionExecution,
-} from '../types.js';
-import { config } from '../config.js';
-import { ConditionalEngine } from './conditional_engine.js';
-import { RetryEngine } from './retry_engine.js';
-import { ActionRegistry } from '../actions/action_registry.js';
-import { getExecutionsStore } from '../database.js';
+} from '../types';
+import { config } from '../config';
+import { ConditionalEngine } from './conditional_engine';
+import { RetryEngine } from './retry_engine';
+import { ActionRegistry } from '../actions/action_registry';
+import { getExecutionsStore } from '../database';
 
 export class WorkflowEngine {
   private conditionalEngine: ConditionalEngine;
@@ -134,7 +134,7 @@ export class WorkflowEngine {
           step, stepExec, execution, stepTimeout,
         );
 
-        if (stepExec.status !== StepStatus.Success) {
+        if ((stepExec.status as StepStatus) !== StepStatus.Success) {
           return;
         }
       } catch (err) {

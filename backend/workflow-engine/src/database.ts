@@ -1,10 +1,10 @@
-import { config } from './config.js';
+import { config } from './config';
 import type {
   Workflow,
   WorkflowExecution,
   PaginationParams,
   PaginatedResult,
-} from './types.js';
+} from './types';
 
 interface DataStore<T extends { id: string }> {
   getAll(): Promise<T[]>;

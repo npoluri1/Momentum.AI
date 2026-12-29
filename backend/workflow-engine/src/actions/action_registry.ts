@@ -1,8 +1,8 @@
-import { ActionType } from '../types.js';
-import { HttpRequestAction } from './http_request.js';
-import { SendEmailAction } from './send_email.js';
-import { SlackNotifyAction } from './slack_notify.js';
-import { CreateTaskAction } from './create_task.js';
+import { ActionType } from '../types';
+import { HttpRequestAction } from './http_request';
+import { SendEmailAction } from './send_email';
+import { SlackNotifyAction } from './slack_notify';
+import { CreateTaskAction } from './create_task';
 
 export interface ActionImplementation {
   readonly type: ActionType;

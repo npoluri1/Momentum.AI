@@ -1,4 +1,4 @@
-import type { Condition, ConditionGroup } from '../types.js';
+import type { Condition, ConditionGroup } from '../types';
 
 export class ConditionalEngine {
   evaluate(group: ConditionGroup, context: Record<string, unknown>): boolean {

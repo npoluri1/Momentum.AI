@@ -1,4 +1,4 @@
-import { ActionType } from '../types.js';
+import { ActionType } from '../types';
 
 export interface HttpRequestConfig {
   url: string;

@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import { config } from '../config.js';
-import { AppError } from './error_handler.js';
+import { config } from '../config';
+import { AppError } from './error_handler';
 
 export function authMiddleware(req: Request, _res: Response, next: NextFunction): void {
   if (!config.auth.enabled) {
@@ -30,7 +30,7 @@ export function requireRole(...roles: string[]) {
       return next();
     }
 
-    const userRole = (req as Record<string, unknown>).userRole as string | undefined;
+    const userRole = (req as unknown as Record<string, unknown>).userRole as string | undefined;
 
     if (!userRole || !roles.includes(userRole)) {
       next(new AppError(403, 'Insufficient permissions', 'FORBIDDEN'));
